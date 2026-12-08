@@ -1,0 +1,6 @@
+{
+  "name": "Gemini QuizMaster",
+  "description": "AI-powered educational testing platform for teachers and students. Generate quizzes from multimodal sources, take timed tests with semantic AI grading, and export branded PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

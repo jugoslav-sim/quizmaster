@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-heading: var(--font-display), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sage-wash: var(--sage-wash);
+  --color-sage-wash-soft: var(--sage-wash-soft);
+  --color-emerald-brand: var(--emerald-brand);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  /* Fruitful-inspired Light Sage & Deep Botanical Forest Palette */
+  --background: #ffffff;
+  --foreground: #111a16;
+  --card: #ffffff;
+  --card-foreground: #111a16;
+  --popover: #ffffff;
+  --popover-foreground: #111a16;
+  --primary: #04563a;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f7f5;
+  --secondary-foreground: #111a16;
+  --muted: #f4f7f5;
+  --muted-foreground: #55635d;
+  --accent: #e5f2eb;
+  --accent-foreground: #04563a;
+  --destructive: #be123c;
+  --destructive-foreground: #ffffff;
+  --border: #e1e8e4;
+  --input: #d4dfd9;
+  --ring: #057249;
+  --sage-wash: #cfe0da;
+  --sage-wash-soft: #e6f0ec;
+  --emerald-brand: #139b62;
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Matching Dark Forest Study Theme */
+  --background: #0e1412;
+  --foreground: #edf3f0;
+  --card: #151e1b;
+  --card-foreground: #edf3f0;
+  --popover: #17221e;
+  --popover-foreground: #edf3f0;
+  --primary: #2ea875;
+  --primary-foreground: #061b12;
+  --secondary: #1b2723;
+  --secondary-foreground: #edf3f0;
+  --muted: #18231f;
+  --muted-foreground: #96a8a0;
+  --accent: #183228;
+  --accent-foreground: #7be0b4;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: #25342e;
+  --input: #2c3e37;
+  --ring: #38c087;
+  --sage-wash: #162a23;
+  --sage-wash-soft: #12201b;
+  --emerald-brand: #38c087;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    @apply font-sans;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased bg-background text-foreground dark:tracking-[0.005em] selection:bg-primary selection:text-primary-foreground min-h-screen transition-colors duration-200;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.botanical-hero-wash {
+  background: radial-gradient(
+      ellipse 85% 70% at 50% 0%,
+      var(--sage-wash) 0%,
+      var(--sage-wash-soft) 52%,
+      var(--background) 100%
+    );
+}
+
+.botanical-cta-wash {
+  background: linear-gradient(
+    180deg,
+    var(--sage-wash-soft) 0%,
+    var(--sage-wash) 50%,
+    var(--sage-wash-soft) 100%
+  );
+}
